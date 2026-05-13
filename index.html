@@ -1,35 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>AB Mix Kalkulator - Hidroponik Presisi</title>
-  <link rel="stylesheet" href="css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <title>AB Mix Kalkulator - Hidroponik Presisi | Auto Responsive</title>
+  <link rel="stylesheet" href="./css/all.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
   <div class="app-container" id="appRoot">
-    <!-- Header dengan Mode Switcher -->
+    <!-- Header dengan Mode Indicator & Manual Switcher -->
     <div class="header-wrapper">
       <header>
         <div class="logo-area">
           <i class="fas fa-seedling"></i>
           <h1>AB Mix <span>Kalkulator</span></h1>
         </div>
-        <div class="mode-switcher">
-          <button class="mode-btn active" data-mode="desktop">
-            <i class="fas fa-desktop"></i> <span>Desktop</span>
-          </button>
-          <button class="mode-btn" data-mode="mobile">
-            <i class="fas fa-mobile-alt"></i> <span>Mobile</span>
+        <div class="mode-controls">
+          <div class="mode-indicator" id="modeIndicator">
+            <i class="fas fa-desktop"></i>
+            <span id="modeText">Desktop Mode</span>
+          </div>
+          <button class="mode-toggle-btn" id="modeToggleBtn" title="Toggle Mode (Auto/Manual)">
+            <i class="fas fa-sync-alt"></i>
           </button>
         </div>
       </header>
       <p class="subtitle">Formula PPM Ideal | Fase Tanaman | Racikan Presisi</p>
+      <div class="auto-mode-badge" id="autoModeBadge">
+        <i class="fas fa-magic"></i> Auto Mode: <span id="autoModeStatus">Active</span>
+      </div>
     </div>
 
-    <!-- Main Content dengan class mode-aware -->
+    <!-- Main Content -->
     <main id="mainContent">
       <!-- Panel Parameter Dasar -->
       <div class="card card-basic">
@@ -143,7 +146,7 @@
     </footer>
   </div>
 
-  <script src="scripts/data.js"></script>
-  <script src="scripts/script.js"></script>
+  <script src="./scripts/data.js"></script>
+  <script src="./scripts/script.js"></script>
 </body>
 </html>
