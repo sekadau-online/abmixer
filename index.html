@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>AB Mix Kalkulator - Hidroponik Presisi</title>
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container" id="appRoot">
+    <!-- Header dengan Mode Switcher -->
+    <div class="header-wrapper">
+      <header>
+        <div class="logo-area">
+          <i class="fas fa-seedling"></i>
+          <h1>AB Mix <span>Kalkulator</span></h1>
+        </div>
+        <div class="mode-switcher">
+          <button class="mode-btn active" data-mode="desktop">
+            <i class="fas fa-desktop"></i> <span>Desktop</span>
+          </button>
+          <button class="mode-btn" data-mode="mobile">
+            <i class="fas fa-mobile-alt"></i> <span>Mobile</span>
+          </button>
+        </div>
+      </header>
+      <p class="subtitle">Formula PPM Ideal | Fase Tanaman | Racikan Presisi</p>
+    </div>
+
+    <!-- Main Content dengan class mode-aware -->
+    <main id="mainContent">
+      <!-- Panel Parameter Dasar -->
+      <div class="card card-basic">
+        <div class="card-header">
+          <i class="fas fa-sliders-h"></i>
+          <h2>Parameter Dasar</h2>
+        </div>
+        <div class="water-input-group">
+          <label><i class="fas fa-fill-drip"></i> Volume Air (Liter)</label>
+          <input type="number" id="volumeInput" value="1" step="0.1" min="0.1" class="input-number">
+        </div>
+        <div class="two-columns">
+          <div class="form-group">
+            <label><i class="fas fa-chart-line"></i> Fase Tanaman</label>
+            <select id="faseSelect" class="select-input"></select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-microscope"></i> Preset Pakar</label>
+            <select id="presetSelect" class="select-input"></select>
+          </div>
+        </div>
+        <div class="info-banner" id="presetDescPanel">
+          <i class="fas fa-lightbulb"></i> Pilih preset untuk memuat formula dari pakar
+        </div>
+      </div>
+
+      <!-- Panel Racikan Pupuk -->
+      <div class="card card-racikan">
+        <div class="card-header">
+          <i class="fas fa-flask"></i>
+          <h2>Komposisi Pupuk (gram)</h2>
+        </div>
+        
+        <div class="bagian-card">
+          <h3><span class="badge">A</span> Bagian A</h3>
+          <div class="table-wrapper">
+            <table id="tableA">
+              <thead>
+                <tr>
+                  <th>Bahan</th><th>N%</th><th>P₂O₅%</th><th>K₂O%</th><th>S%</th><th>MgO%</th><th>CaO%</th><th>Gram</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyA"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bagian-card">
+          <h3><span class="badge">B</span> Bagian B</h3>
+          <div class="table-wrapper">
+            <table id="tableB">
+              <thead>
+                <tr>
+                  <th>Bahan</th><th>N%</th><th>P₂O₅%</th><th>K₂O%</th><th>S%</th><th>MgO%</th><th>CaO%</th><th>Gram</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyB"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="btnHitung" class="btn-primary"><i class="fas fa-calculator"></i> Hitung & Evaluasi</button>
+          <button id="btnReset" class="btn-secondary"><i class="fas fa-undo-alt"></i> Reset Semua</button>
+        </div>
+      </div>
+
+      <!-- Panel Hasil -->
+      <div class="card card-result">
+        <div class="card-header">
+          <i class="fas fa-chart-pie"></i>
+          <h2>Analisis Nutrisi & EC</h2>
+        </div>
+        <div id="resultContainer" class="result-placeholder">
+          <div class="empty-state">
+            <i class="fas fa-chart-line"></i>
+            <p>Masukkan dosis pupuk dan tekan "Hitung"</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Data Management -->
+      <div class="card card-data">
+        <div class="card-header">
+          <i class="fas fa-database"></i>
+          <h2>Manajemen Data</h2>
+        </div>
+        <div class="button-group">
+          <div class="file-input-wrap">
+            <button class="btn-outline" id="importPresetTrigger"><i class="fas fa-upload"></i> Import Preset</button>
+            <input type="file" id="importPresetFile" accept=".json" hidden>
+          </div>
+          <button id="exportPresetBtn" class="btn-outline"><i class="fas fa-download"></i> Export Preset</button>
+          <div class="file-input-wrap">
+            <button class="btn-outline" id="importResultTrigger"><i class="fas fa-file-import"></i> Import Hasil</button>
+            <input type="file" id="importResultFile" accept=".json" hidden>
+          </div>
+          <button id="exportResultBtn" class="btn-outline"><i class="fas fa-save"></i> Export Hasil</button>
+        </div>
+        <div class="json-viewer">
+          <label><i class="fas fa-code"></i> Data JSON</label>
+          <textarea id="jsonViewArea" rows="4" readonly placeholder="Data akan tampil disini..."></textarea>
+          <button id="copyJsonBtn" class="btn-small"><i class="fas fa-copy"></i> Salin JSON</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p><i class="fas fa-leaf"></i> Muhammad Kahfi Al Fauzan · AB Mix Kalkulator · Hidroponik Presisi</p>
+      <p class="footer-note">Nilai EC & TDS merupakan estimasi, gunakan EC meter untuk akurasi terbaik</p>
+    </footer>
+  </div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/script.js"></script>
+</body>
+</html>
